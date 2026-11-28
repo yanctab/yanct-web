@@ -155,7 +155,7 @@ const Ledare = () => {
         label="Ledarsidans meny"
         items={NAV}
         cta={
-          <a href={BECOME_LEADER} className="btn-primary px-5 py-2.5 text-sm">
+          <a href={BECOME_LEADER} className="btn-primary whitespace-nowrap px-4 py-2.5 text-sm sm:px-5">
             Bli ledare
           </a>
         }
@@ -241,10 +241,10 @@ const Ledare = () => {
             <Reveal className="mt-8">
               <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-wine-800 p-7 text-white md:flex-row md:items-center md:p-8">
                 <div>
-                  <p className="font-display text-2xl font-extrabold">Alla kan alltid spela basket hos oss.</p>
+                  <p className="font-display text-2xl font-extrabold">Vårt mål: att alla ska kunna spela basket.</p>
                   <p className="mt-2 max-w-2xl text-white/75">
-                    Från 15 år väljer spelaren om den vill spela för att det är kul eller satsa, men det finns alltid ett lag att
-                    spela i. Vill du bli ledare? Berätta vilken nivå du är intresserad av.
+                    Oavsett nivå vill vi alltid kunna erbjuda möjligheten att spela basket. Men vi kan inte lova alla ett lag, för
+                    det hänger på att vi har tränare. Därför behöver vi dig. Berätta vilken nivå du är intresserad av.
                   </p>
                 </div>
                 <a href={BECOME_LEADER} className="btn-primary shrink-0">
@@ -416,7 +416,7 @@ const Ledare = () => {
         <footer className="bg-wine-900 text-white/60">
           <div className="container-page py-6 text-sm">
             <a href="/" className="inline-flex items-center gap-2 hover:text-white">
-              <ArrowLeft className="h-4 w-4" /> Tillbaka till start
+              <ArrowLeft className="h-4 w-4" /> Tillbaka till startsidan
             </a>
           </div>
         </footer>

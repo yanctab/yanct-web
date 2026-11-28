@@ -283,7 +283,7 @@ const ISSUES: Issue[] = [
 ];
 
 const Template = ({ text }: { text: string }) => (
-  <pre className="overflow-x-auto rounded-2xl bg-ink p-5 text-sm leading-relaxed text-white/85">{text}</pre>
+  <pre className="whitespace-pre-wrap break-words rounded-2xl bg-ink p-5 text-sm leading-relaxed text-white/85">{text}</pre>
 );
 
 const Steps = ({ items }: { items: string[] }) => (
@@ -310,8 +310,8 @@ const Styrelse = () => {
         label="Styrelsens meny"
         items={NAV}
         cta={
-          <a href={mailto("Fråga: ")} className="btn-primary px-5 py-2.5 text-sm">
-            <Mail className="h-4 w-4" /> Mejla oss
+          <a href={mailto("Fråga: ")} className="btn-primary whitespace-nowrap px-4 py-2.5 text-sm sm:px-5">
+            <Mail className="hidden h-4 w-4 sm:block" /> Mejla oss
           </a>
         }
       />
@@ -735,7 +735,7 @@ const Styrelse = () => {
       <footer className="bg-wine-900 text-white/60">
         <div className="container-page flex flex-col gap-3 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
           <a href="/" className="inline-flex items-center gap-2 hover:text-white">
-            <ArrowLeft className="h-4 w-4" /> Tillbaka till start
+            <ArrowLeft className="h-4 w-4" /> Tillbaka till startsidan
           </a>
           <a href={`mailto:${BOARD_EMAIL}`} className="hover:text-white">
             {BOARD_EMAIL}

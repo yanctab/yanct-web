@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { LINKS } from "@/links";
+import HomeLink from "@/components/HomeLink";
 
 type Item = { href: string; label: string };
 
@@ -45,11 +46,13 @@ const Nav = () => {
       }`}
     >
       <nav className="container-page flex h-16 items-center justify-between gap-4" aria-label="Huvudmeny">
-        <a href="/" aria-label="BK50 startsida" className="flex items-center gap-2.5">
-          <img src="/bk50-logo.png" alt="" className="h-9 w-auto rounded-full bg-white p-0.5" />
-          <span className="font-poster text-2xl uppercase">BK50</span>
-        </a>
-        <ul className="hidden items-center gap-6 text-sm font-bold uppercase tracking-wider text-white/70 lg:flex">
+        <div className="flex shrink-0 items-center gap-3">
+          <a href="/" aria-label="BK50 startsida" className="flex items-center">
+            <img src="/bk50-logo.png" alt="" className="h-9 w-auto rounded-full bg-white p-0.5" />
+          </a>
+          <HomeLink className="uppercase sm:tracking-wider" />
+        </div>
+        <ul className="hidden items-center gap-3 whitespace-nowrap text-sm font-bold uppercase tracking-wider text-white/70 lg:flex xl:gap-6">
           {ITEMS.map((item) => (
             <li key={item.href}>
               <a href={item.href} className="transition hover:text-ball">
@@ -58,8 +61,8 @@ const Nav = () => {
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-2">
-          <a href={LINKS.signup} target="_blank" rel="noopener" className="s-btn-primary px-4 py-2 text-sm shadow-[3px_3px_0_0_#fff]">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <a href={LINKS.signup} target="_blank" rel="noopener" className="s-btn-primary shrink-0 whitespace-nowrap px-3 py-2 text-xs sm:px-4 sm:text-sm shadow-[3px_3px_0_0_#fff]">
             Prova gratis
           </a>
           <button

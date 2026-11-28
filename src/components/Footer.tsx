@@ -1,4 +1,4 @@
-import { ArrowRight, Facebook, Instagram, Mail, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, Facebook, Instagram, Mail, MapPin } from "lucide-react";
 import { LINKS } from "@/links";
 import { SPONSORS } from "@/sponsors";
 
@@ -103,8 +103,11 @@ const Footer = () => (
       </ul>
     </div>
 
-    <div className="container-page border-t border-white/10 py-6 text-sm text-white/50">
-      © {new Date().getFullYear()} Basketklubben Lund 1950 · Glädje, utveckling, gemenskap
+    <div className="container-page flex flex-col gap-3 border-t border-white/10 py-6 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between">
+      <a href="/" className="inline-flex items-center gap-2 font-semibold text-white/80 hover:text-white">
+        <ArrowLeft className="h-4 w-4" /> Tillbaka till startsidan
+      </a>
+      <p>© {new Date().getFullYear()} Basketklubben Lund 1950 · Glädje, utveckling, gemenskap</p>
     </div>
   </footer>
 );

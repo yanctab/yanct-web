@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import HomeLink from "./HomeLink";
 
 export type NavItem = { href: string; label: string };
 
@@ -55,10 +56,12 @@ const PageNav = ({ items, cta, label }: { items: NavItem[]; cta: ReactNode; labe
       }`}
     >
       <nav className="container-page flex h-16 items-center justify-between gap-4" aria-label={label}>
-        <a href="/" aria-label="BK50 startsida" className="flex items-center gap-2.5">
-          <img src="/bk50-logo.png" alt="" className="h-9 w-auto" />
-          <span className="font-display text-xl font-extrabold tracking-tight">BK50</span>
-        </a>
+        <div className="flex shrink-0 items-center gap-3">
+          <a href="/" aria-label="BK50 startsida" className="flex items-center">
+            <img src="/bk50-logo.png" alt="" className="h-9 w-auto" />
+          </a>
+          <HomeLink />
+        </div>
         <ul className="hidden items-center gap-6 text-sm font-medium text-white/80 md:flex">
           {items.map((item) => (
             <li key={item.href}>

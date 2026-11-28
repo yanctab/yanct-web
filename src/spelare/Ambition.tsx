@@ -23,7 +23,7 @@ const LEVELS = [
     lvl: "03",
     title: "Spela vidare",
     when: "15 år och uppåt",
-    text: "Fortsätt spela basket så länge du vill, på den nivå som passar dig.",
+    text: "Vårt mål är att du ska kunna spela så länge du vill, på den nivå som passar dig.",
   },
 ];
 
@@ -44,7 +44,7 @@ const Ambition = () => (
           Level <span className="text-outline-dark">up.</span>
         </h2>
         <p className="mt-6 max-w-xl text-lg font-medium text-night/80">
-          Först ska basketen vara kul. Sen bestämmer du själv hur långt du vill ta den, och oavsett nivå finns det en plats för dig.
+          Först ska basketen vara kul. Sen bestämmer du själv hur långt du vill ta den. Vårt mål är att det ska finnas en plats för dig, oavsett nivå.
         </p>
       </Reveal>
 

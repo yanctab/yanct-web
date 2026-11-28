@@ -57,6 +57,7 @@ New paths must be added both to `PAGES` and to the `location ~ ^/(foralder|spela
 - `src/components/Sponsors.tsx` - The sponsor logos, a pitch for new sponsors (mails info@ with a subject), plus stödmedlem/Pantamera links
 - `src/components/Reveal.tsx` - Fade-in-on-scroll wrapper, respects reduced motion
 - `src/components/DraftBanner.tsx` - Banner at the bottom of every page (rendered in `App.tsx`): the site is a proposal for evaluation and a shared vision, nothing is decided. Closable for the visit; links to styrelse@bk50.se. Remove it when the board has decided on the site
+- `src/components/HomeLink.tsx` - "← Startsidan" next to the logo (the menus show the logo only, no "BK50" wordmark, to make room) in every page's menu (`Nav`, `spelare/Nav`, `PageNav`), so the way back to the welcome page is obvious; the footers of all four pages also end with "Tillbaka till startsidan"
 - `src/components/PageNav.tsx` - The menu on `/ledare` and `/styrelse`, styled like `WelcomeNav` (transparent over the wine hero, solid on scroll, a panel on mobile), given the page's `items` and a `cta` button
 - `src/components/YearTimeline.tsx` - A year of meetings as a timeline (horizontal on desktop, vertical on mobile), given `meetings` (month, kind, text) and `kinds` (legend, tag, colours). Used on `/styrelse` and `/ledare`
 - `src/pages/NotFound.tsx` - "Airball!" 404
