@@ -3,33 +3,38 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowUpRight,
+  Bed,
   Bell,
+  Car,
   CalendarDays,
   Coffee,
   Globe,
   GraduationCap,
   Mail,
   MessageCircle,
+  Receipt,
+  Trophy,
   PartyPopper,
   ShieldCheck,
   UsersRound,
 } from "lucide-react";
-import { COMMUNITY_MAIL, LINKS } from "@/links";
+import { COMMUNITY_MAIL, LINKS, doc } from "@/links";
 import Reveal from "@/components/Reveal";
 import PageNav from "@/components/PageNav";
 import YearTimeline, { type Meeting, type MeetingKind } from "@/components/YearTimeline";
 
 /**
- * The leaders' page at /ledare: links to what leaders use (the leaders' group on Svenskalag, education, values)
- * and the leaders' meetings over the year.
+ * The leaders' page at /ledare: links to what leaders use (the leaders' group on Svenskalag, education, values),
+ * the education each level needs, the leaders' meetings over the year and how to take a team to USM.
  */
 const BECOME_LEADER = `mailto:${LINKS.email}?subject=${encodeURIComponent("Jag vill bli ledare i BK50")}`;
 
 const NAV = [
-  { href: "#lankar", label: "För ledare" },
   { href: "#bli-ledare", label: "Bli ledare" },
+  { href: "#utbildning", label: "Utbildning" },
   { href: "#verktyg", label: "Verktyg" },
   { href: "#ledarmoten", label: "Ledarmöten" },
+  { href: "#usm", label: "USM" },
   { href: "#ledartraffar", label: "Ledarträffar" },
   { href: LINKS.leaders, label: "Ledarsidan" },
 ];
@@ -94,6 +99,76 @@ const LEVELS = [
   },
 ];
 
+// Svenska Basketbollförbundet's coach education ladder (basket.se/aktiva/utbildning/vara-utbildningar/), and the level
+// a team needs its leader to have. Interest goes via the club's education page (a form, or info@ to utbildningsansvarig).
+const BASKET_EDUCATION = "https://www.basket.se/aktiva/utbildning/vara-utbildningar/";
+const EDUCATION = [
+  {
+    step: 1,
+    name: "Introduktion utvecklingstränare",
+    level: "Easy Basket",
+    text: "Första nivån, för dig som är ny som tränare. För lag med barn upp till 12 år.",
+    format: "Delvis digital",
+  },
+  {
+    step: 2,
+    name: "Grund utvecklingstränare",
+    level: "Seriespel",
+    text: "Andra nivån, för tränare i serielagen upp till U20.",
+    format: "Tre träffar med självstudier och uppgifter mellan träffarna",
+  },
+  {
+    step: 3,
+    name: "Fortsättning utvecklingstränare",
+    level: "USM",
+    text: "Tredje nivån, som krävs för att coacha ett lag i USM. Den tar tid, så börja i god tid.",
+    format: "Fyra träffar med självstudier och uppgifter mellan träffarna",
+  },
+];
+
+// USM (Ungdoms-SM), which teams can enter from 14. The parents' guide has a paragraph on what it costs.
+const USM_MAIL = "mikael@bk50.se";
+const PARENTS_GUIDE = doc("03a8dba7-f2ca-4225-a90f-f29d6a9a48e6/bk50-en-guide-for-vardnadshavare.pdf");
+const USM_STEPS = [
+  {
+    title: "Gå tredje nivån i god tid",
+    text: "För att coacha i USM behöver du Fortsättning utvecklingstränare. Utbildningen går över flera träffar, så planerar ni att laget ska spela USM vid 14 år, börja redan nu.",
+  },
+  {
+    title: "Ta upp det på ledarmötet inför hösten",
+    text: "Vill du anmäla laget till USM tar du upp det på ledarmötet i augusti.",
+  },
+  {
+    title: "Prata med föräldrarna innan ni anmäler",
+    text: "USM kostar mer än cuper, och kostnaden blir högre ju längre laget går. Föräldrar och spelare behöver också förstå att en anmälan är ett åtagande. Se till att alla vet det innan laget anmäls. Det finns ett stycke om USM i guiden för vårdnadshavare.",
+    cta: { label: "Guide för vårdnadshavare", href: PARENTS_GUIDE },
+  },
+  {
+    title: "Mejla Mikael när ni vet var ni ska spela",
+    text: "Var omgångarna spelas varierar. Bestäm om ni tar tåg eller bil, och mejla sedan hur många spelare och ledare ni blir, om några föräldrar kör upp med laget och om ni åker tåg.",
+    cta: { label: USM_MAIL, href: `mailto:${USM_MAIL}?subject=${encodeURIComponent("USM: resa och boende")}` },
+  },
+  {
+    title: "Skicka extra kostnader till Mikael efteråt",
+    text: "När omgången är slut skickar ni extra kostnader, som parkering, till Mikael. Han skickar in utgifterna till kostnadsutjämningen mellan alla lag som deltog, så den totala kostnaden blir klar först efteråt. Får laget pengar tillbaka kan de betalas tillbaka.",
+    cta: { label: USM_MAIL, href: `mailto:${USM_MAIL}?subject=${encodeURIComponent("USM: extra kostnader")}` },
+  },
+];
+
+// Help with booking travel and hotel for USM
+const USM_BOOKING = [
+  {
+    icon: Bed,
+    title: "Hotell",
+    text: "Klubben bokar i första hand Scandic i centralt läge. Spelarna delar rum, tränare och föräldrar som följer med får eget rum.",
+  },
+  {
+    icon: Car,
+    title: "Hyrbil eller tåg",
+    text: "Hyrbil hyrs hos Eriks biluthyrning i Lund, och ni hämtar bilen själva. Åker ni hellre tåg hjälper vi till med biljetterna.",
+  },
+];
+
 // What each team has on Svenskalag
 const SVENSKALAG_FEATURES = [
   { icon: Globe, label: "En laghemsida där du publicerar nyheter" },
@@ -133,7 +208,7 @@ const MEETINGS: Meeting[] = [
     when: "Augusti",
     kind: "physical",
     title: "Ledarmöte inför hösten",
-    text: "Vi bestämmer vilka cuper klubben ska åka på och stämmer av inför höstterminen.",
+    text: "Vi bestämmer vilka cuper klubben ska åka på, tar upp vilka lag som vill spela USM och stämmer av inför höstterminen.",
   },
   {
     col: 10,
@@ -255,7 +330,67 @@ const Ledare = () => {
           </div>
         </section>
 
-        <section id="verktyg" className="scroll-mt-16 bg-cream py-20 text-ink md:py-28">
+        <section id="utbildning" className="scroll-mt-16 bg-cream py-20 text-ink md:py-28">
+          <div className="container-page">
+            <Reveal>
+              <p className="eyebrow">Utbildning</p>
+              <h2 className="section-title max-w-3xl">Utbildningen följer lagets nivå.</h2>
+              <p className="mt-6 max-w-3xl text-lg text-ink/75">
+                Svenska Basketbollförbundet har en tränarutbildning i flera nivåer. Vilken du behöver beror på var ditt lag spelar.
+                Utbildningarna är delvis digitala, och du anmäler intresse till klubbens utbildningsansvarige.
+              </p>
+            </Reveal>
+
+            <ol className="mt-12 grid gap-4 lg:grid-cols-3">
+              {EDUCATION.map((e, i) => (
+                <Reveal key={e.name} delay={i * 0.05} className="flex">
+                  <li className="flex w-full flex-col rounded-3xl bg-white p-7 md:p-8">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-sm font-semibold uppercase tracking-wider text-wine-500">Nivå {e.step}</span>
+                      <span className="rounded-full bg-wine-600 px-3 py-1 text-xs font-semibold text-white">{e.level}</span>
+                    </div>
+                    <h3 className="mt-3 font-display text-2xl font-extrabold">{e.name}</h3>
+                    <p className="mt-3 text-ink/70">{e.text}</p>
+                    <p className="mt-auto pt-6 text-sm text-ink/55">{e.format}</p>
+                  </li>
+                </Reveal>
+              ))}
+            </ol>
+
+            <Reveal className="mt-4">
+              <div className="flex items-start gap-4 rounded-3xl bg-white p-7 md:p-8">
+                <GraduationCap className="mt-1 h-6 w-6 shrink-0 text-wine-600" />
+                <p className="text-ink/75">
+                  <span className="font-semibold text-ink">Coachar du matcher?</span> Förbundet kräver också en digital
+                  fortbildning för tränare för att coacha matcher.
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a href={LINKS.education} target="_blank" rel="noopener" className="btn-primary">
+                Anmäl intresse <ArrowUpRight className="h-5 w-5" />
+              </a>
+              <a
+                href={BASKET_EDUCATION}
+                target="_blank"
+                rel="noopener"
+                className="btn bg-ink text-white hover:-translate-y-0.5 hover:bg-ink/85 focus-visible:outline-ink"
+              >
+                Förbundets utbildningar <ArrowUpRight className="h-5 w-5" />
+              </a>
+            </div>
+            <p className="mt-4 text-sm text-ink/60">
+              Frågor om utbildningarna? Mejla utbildningsansvarig på{" "}
+              <a href={`mailto:${LINKS.email}?subject=${encodeURIComponent("Utbildning")}`} className="font-semibold text-wine-600 underline underline-offset-4 hover:text-wine-700">
+                {LINKS.email}
+              </a>
+              .
+            </p>
+          </div>
+        </section>
+
+        <section id="verktyg" className="scroll-mt-16 bg-white py-20 text-ink md:py-28">
           <div className="container-page">
             <Reveal>
               <p className="eyebrow">Verktyg</p>
@@ -337,7 +472,7 @@ const Ledare = () => {
           </div>
         </section>
 
-        <section id="ledarmoten" className="scroll-mt-16 bg-white py-20 text-ink md:py-28">
+        <section id="ledarmoten" className="scroll-mt-16 bg-cream py-20 text-ink md:py-28">
           <div className="container-page">
             <Reveal>
               <p className="eyebrow">Ledarmöten</p>
@@ -361,6 +496,99 @@ const Ledare = () => {
               </a>
               .
             </p>
+          </div>
+        </section>
+
+        <section id="usm" className="court-bg scroll-mt-16 bg-wine-800 py-20 text-white md:py-28">
+          <div className="container-page">
+            <Reveal>
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-ball">USM</p>
+              <h2 className="mt-3 max-w-3xl font-display text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
+                Ska laget spela USM? Börja förbereda tidigt.
+              </h2>
+              <p className="mt-6 max-w-3xl text-lg text-white/75">
+                Från 14 år kan lagen anmäla sig till USM, Ungdoms-SM. Klubben står för anmälningsavgiften, men laget står för resa
+                och hotell. Därför behöver laget en lagkassa.
+              </p>
+            </Reveal>
+
+            <Reveal className="mt-10">
+              <div className="flex max-w-4xl items-start gap-4 rounded-3xl bg-ball p-6 text-ink md:p-8">
+                <ShieldCheck className="mt-1 h-6 w-6 shrink-0" />
+                <div>
+                  <p className="font-display text-xl font-extrabold">En anmälan är ett åtagande</p>
+                  <p className="mt-2 text-ink/80">
+                    Anmäler ni laget till USM förbinder ni er att delta. Laget kan bara hoppa av efter första omgången. Måste laget
+                    dra sig ur senare, till exempel för att det är för få spelare, blir det en kostnad som alla spelare delar på.
+                    Det måste föräldrar och spelare förstå innan ni anmäler.
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+
+            <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {USM_STEPS.map((s, i) => (
+                <Reveal key={s.title} delay={i * 0.05} className="flex">
+                  <li className="flex w-full flex-col rounded-3xl bg-white/5 p-7 ring-1 ring-white/15">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ball font-display text-lg font-extrabold text-ink">
+                      {i + 1}
+                    </span>
+                    <h3 className="mt-5 font-display text-xl font-extrabold">{s.title}</h3>
+                    <p className="mt-2 text-white/70">{s.text}</p>
+                    {s.cta && (
+                      <a
+                        href={s.cta.href}
+                        {...(s.cta.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+                        className="mt-auto inline-flex items-center gap-2 self-start pt-5 font-semibold text-ball hover:underline"
+                      >
+                        {s.cta.label} <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    )}
+                  </li>
+                </Reveal>
+              ))}
+              <Reveal delay={0.25} className="flex">
+                <li className="flex w-full flex-col rounded-3xl bg-white p-7 text-ink">
+                  <Trophy className="h-8 w-8 text-wine-600" />
+                  <h3 className="mt-5 font-display text-xl font-extrabold">Vem betalar vad?</h3>
+                  <ul className="mt-3 grid gap-2">
+                    <li><span className="font-semibold">Klubben:</span> anmälningsavgiften.</li>
+                    <li><span className="font-semibold">Laget:</span> resa och hotell, ur lagkassan.</li>
+                    <li><span className="font-semibold">Alla spelare:</span> kostnaden om laget drar sig ur efter första omgången.</li>
+                  </ul>
+                  <p className="mt-auto flex items-start gap-2 pt-5 text-sm text-ink/75">
+                    <Receipt className="mt-0.5 h-4 w-4 shrink-0" />
+                    Kostnaderna jämnas ut mellan lagen efter omgången.
+                  </p>
+                </li>
+              </Reveal>
+            </ol>
+
+            <Reveal className="mt-12">
+              <div className="rounded-3xl bg-white p-7 text-ink md:p-10">
+                <h3 className="font-display text-2xl font-extrabold md:text-3xl">Vill du ha hjälp med bokningen?</h3>
+                <p className="mt-3 max-w-3xl text-ink/70">
+                  Klubben kan boka hyrbil eller tåg och boende åt laget. Mejla Mikael och berätta hur många ni blir.
+                </p>
+                <div className="mt-6 grid gap-4 md:grid-cols-2">
+                  {USM_BOOKING.map(({ icon: Icon, title, text }) => (
+                    <div key={title} className="flex gap-4 rounded-2xl bg-cream p-5">
+                      <Icon className="mt-1 h-5 w-5 shrink-0 text-wine-600" />
+                      <div>
+                        <p className="font-display text-lg font-extrabold">{title}</p>
+                        <p className="mt-1 text-ink/70">{text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <a
+                  href={`mailto:${USM_MAIL}?subject=${encodeURIComponent("USM: hjälp med bokning")}`}
+                  className="btn-primary mt-6"
+                >
+                  <Mail className="h-5 w-5" /> Mejla Mikael
+                </a>
+              </div>
+            </Reveal>
           </div>
         </section>
 

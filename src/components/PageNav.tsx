@@ -37,7 +37,7 @@ const PageNav = ({ items, cta, label }: { items: NavItem[]; cta: ReactNode; labe
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
     const onResize = () => desktop.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
     desktop.addEventListener("change", onResize);
@@ -62,7 +62,7 @@ const PageNav = ({ items, cta, label }: { items: NavItem[]; cta: ReactNode; labe
           </a>
           <HomeLink />
         </div>
-        <ul className="hidden items-center gap-6 text-sm font-medium text-white/80 md:flex">
+        <ul className="hidden items-center gap-5 text-sm font-medium text-white/80 lg:flex">
           {items.map((item) => (
             <li key={item.href}>
               <Link item={item} className="inline-flex items-center gap-1 transition hover:text-white" />
@@ -77,14 +77,14 @@ const PageNav = ({ items, cta, label }: { items: NavItem[]; cta: ReactNode; labe
             aria-expanded={open}
             aria-controls="sidmeny"
             aria-label={open ? "Stäng meny" : "Öppna meny"}
-            className="-mr-2 rounded-lg p-2 transition hover:bg-white/10 md:hidden"
+            className="-mr-2 rounded-lg p-2 transition hover:bg-white/10 lg:hidden"
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </nav>
       {open && (
-        <ul id="sidmeny" className="container-page grid gap-1 border-t border-white/10 pb-4 pt-2 text-lg font-semibold md:hidden">
+        <ul id="sidmeny" className="container-page grid gap-1 border-t border-white/10 pb-4 pt-2 text-lg font-semibold lg:hidden">
           {items.map((item) => (
             <li key={item.href}>
               <Link
