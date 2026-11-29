@@ -23,8 +23,8 @@ const PATH = [
 
 // Teams for players who want to commit. Pages on the club's svenskalag.se site.
 const TEAMS = [
-  // Män utveckling is the P11 team (Pojkar 2011 vit) on Svenskalag
-  { code: "Män utveckling", name: "P11–P08", url: team("bk50-pojkar2011vit") },
+  // Herr utveckling is the P11 team (Pojkar 2011 vit) on Svenskalag
+  { code: "Herr utveckling", name: "P11–P08", url: team("bk50-pojkar2011vit") },
   { code: "Damer utveckling", name: "F11–F08", url: team("bk50-damerutveckling") },
 ];
 

@@ -29,8 +29,8 @@ const LEVELS = [
 
 // Teams you qualify for. Anyone may try out.
 const ELITE = [
-  // Män utv. (Män utveckling) is the P11 team (Pojkar 2011 vit) on Svenskalag
-  { code: "Män utv.", name: "P11–P08", url: team("bk50-pojkar2011vit") },
+  // Herr utv. (Herr utveckling) is the P11 team (Pojkar 2011 vit) on Svenskalag
+  { code: "Herr utv.", name: "P11–P08", url: team("bk50-pojkar2011vit") },
   { code: "Damer utv.", name: "F11–F08", url: team("bk50-damerutveckling") },
 ];
 

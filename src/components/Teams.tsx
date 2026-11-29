@@ -27,8 +27,8 @@ const TEAMS: Team[] = [
   { name: "Flickor 2013", url: team("bk50-flickor2013"), group: "ungdom", born: [2013, 2013], tag: "Flickor" },
   { name: "Pojkar 2013", url: team("bk50-pojkar2013"), group: "ungdom", born: [2013, 2013], tag: "Pojkar" },
   { name: "Flickor 2011/2012 vit", url: team("bk50-flickor2011-2012vit"), group: "ungdom", born: [2011, 2012], tag: "Flickor" },
-  // Män utveckling is the P11 team (Pojkar 2011 vit) on Svenskalag
-  { name: "Män utveckling", url: team("bk50-pojkar2011vit"), group: "ungdom", born: [2008, 2011], tag: "P11–P08, satsningslag" },
+  // Herr utveckling is the P11 team (Pojkar 2011 vit) on Svenskalag
+  { name: "Herr utveckling", url: team("bk50-pojkar2011vit"), group: "ungdom", born: [2008, 2011], tag: "P11–P08, satsningslag" },
   { name: "Flickor 2012–2010 vinröd", url: team("bk50-flickor2012-2010vinrod"), group: "ungdom", born: [2010, 2012], tag: "Flickor" },
   { name: "Damer utveckling", url: team("bk50-damerutveckling"), group: "ungdom", born: [2008, 2011], tag: "F11–F08, satsningslag" },
   { name: "Basketfitness", url: team("bk50-basketfitness"), group: "vuxen", tag: "Vuxna, nybörjare och spelfokus" },
