@@ -145,12 +145,12 @@ const USM_STEPS = [
   },
   {
     title: "Mejla Mikael när ni vet var ni ska spela",
-    text: "Var omgångarna spelas varierar. Bestäm om ni tar tåg eller bil, och mejla sedan hur många spelare och ledare ni blir, om några föräldrar kör upp med laget och om ni åker tåg.",
+    text: "Var omgångarna spelas varierar. Mejla Mikael hur många spelare, ledare och föräldrar ni blir, om ni vill åka hyrbil, tåg eller buss och om några föräldrar kör egen bil. Då bokar han resan och boendet, i första hand på Scandic. Eftersom man inte alltid vet i vilken hall matcherna spelas bokar vi centralt, om du inte skriver något annat i mejlet.",
     cta: { label: USM_MAIL, href: `mailto:${USM_MAIL}?subject=${encodeURIComponent("USM: resa och boende")}` },
   },
   {
     title: "Skicka extra kostnader till Mikael efteråt",
-    text: "När omgången är slut skickar ni extra kostnader, som parkering, till Mikael. Han skickar in utgifterna till kostnadsutjämningen mellan alla lag som deltog, så den totala kostnaden blir klar först efteråt. Får laget pengar tillbaka kan de betalas tillbaka.",
+    text: "När omgången är slut skickar ni extra kostnader, som parkering och körda mil med egen bil, till Mikael. Han skickar in utgifterna till kostnadsutjämningen mellan alla lag som deltog, så den totala kostnaden blir klar först efteråt. Maten står var och en för själv. Får laget pengar tillbaka kan de betalas tillbaka.",
     cta: { label: USM_MAIL, href: `mailto:${USM_MAIL}?subject=${encodeURIComponent("USM: extra kostnader")}` },
   },
 ];
@@ -160,12 +160,12 @@ const USM_BOOKING = [
   {
     icon: Bed,
     title: "Hotell",
-    text: "Klubben bokar i första hand Scandic i centralt läge. Spelarna delar rum, tränare och föräldrar som följer med får eget rum.",
+    text: "Klubben bokar i första hand Scandic i centralt läge, om ni inte skriver något annat i mejlet. Spelarna delar rum, tränare och föräldrar som följer med får eget rum.",
   },
   {
     icon: Car,
-    title: "Hyrbil eller tåg",
-    text: "Hyrbil hyrs hos Eriks biluthyrning i Lund, och ni hämtar bilen själva. Åker ni hellre tåg hjälper vi till med biljetterna.",
+    title: "Hyrbil, tåg eller buss",
+    text: "Hyrbil hyrs hos Eriks biluthyrning i Lund, och ni hämtar bilen själva. Åker ni hellre tåg eller buss bokar vi biljetterna. Kör föräldrar egen bil betalas milersättning.",
   },
 ];
 
@@ -508,7 +508,7 @@ const Ledare = () => {
               </h2>
               <p className="mt-6 max-w-3xl text-lg text-white/75">
                 Från 14 år kan lagen anmäla sig till USM, Ungdoms-SM. Klubben står för anmälningsavgiften, men laget står för resa
-                och hotell. Därför behöver laget en lagkassa.
+                och boende. Därför behöver laget en lagkassa. Maten står deltagarna för själva.
               </p>
             </Reveal>
 
@@ -553,12 +553,12 @@ const Ledare = () => {
                   <h3 className="mt-5 font-display text-xl font-extrabold">Vem betalar vad?</h3>
                   <ul className="mt-3 grid gap-2">
                     <li><span className="font-semibold">Klubben:</span> anmälningsavgiften.</li>
-                    <li><span className="font-semibold">Laget:</span> resa och hotell, ur lagkassan.</li>
-                    <li><span className="font-semibold">Alla spelare:</span> kostnaden om laget drar sig ur efter första omgången.</li>
+                    <li><span className="font-semibold">Laget:</span> resa (hyrbil, tåg eller buss, och milersättning för egen bil) och boende, ur lagkassan.</li>
+                    <li><span className="font-semibold">Var och en:</span> maten.</li>
                   </ul>
                   <p className="mt-auto flex items-start gap-2 pt-5 text-sm text-ink/75">
                     <Receipt className="mt-0.5 h-4 w-4 shrink-0" />
-                    Kostnaderna jämnas ut mellan lagen efter omgången.
+                    Kostnadsutjämningen mellan lagen efter omgången täcker resa, milersättning och boende, men inte mat.
                   </p>
                 </li>
               </Reveal>
@@ -568,7 +568,7 @@ const Ledare = () => {
               <div className="rounded-3xl bg-white p-7 text-ink md:p-10">
                 <h3 className="font-display text-2xl font-extrabold md:text-3xl">Vill du ha hjälp med bokningen?</h3>
                 <p className="mt-3 max-w-3xl text-ink/70">
-                  Klubben kan boka hyrbil eller tåg och boende åt laget. Mejla Mikael och berätta hur många ni blir.
+                  Klubben bokar hyrbil, tåg eller buss och boende åt laget. Mejla Mikael och berätta hur många ni blir och hur ni vill resa.
                 </p>
                 <div className="mt-6 grid gap-4 md:grid-cols-2">
                   {USM_BOOKING.map(({ icon: Icon, title, text }) => (
