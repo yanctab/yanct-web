@@ -22,23 +22,30 @@ import {
 } from "lucide-react";
 import { COMMUNITY_MAIL, LINKS, doc } from "@/links";
 import Reveal from "@/components/Reveal";
-import PageNav from "@/components/PageNav";
+import PageNav, { type NavEntry } from "@/components/PageNav";
 import YearTimeline, { type Meeting, type MeetingKind } from "@/components/YearTimeline";
 
 /**
  * The leaders' page at /ledare: links to what leaders use (the leaders' group on Svenskalag, education, values),
- * the education each level needs, the leaders' meetings over the year, the club's cups and how to take a team to USM.
+ * then for new leaders why to join and the meetups, and then how we work: the education each level needs, the tools,
+ * the leaders' meetings over the year, the club's cups and how to take a team to USM.
  */
 const BECOME_LEADER = `mailto:${LINKS.email}?subject=${encodeURIComponent("Jag vill bli ledare i BK50")}`;
 
-const NAV = [
+// How the club works with its leaders: under "Hur vi jobbar" in the menu, and as cards in the #hur-vi-jobbar band
+const HOW_WE_WORK = [
+  { href: "#utbildning", label: "Utbildning", icon: GraduationCap, text: "Vilken tränarutbildning ditt lag behöver." },
+  { href: "#verktyg", label: "Verktyg", icon: MessageCircle, text: "Svenskalag och WhatsApp." },
+  { href: "#ledarmoten", label: "Ledarmöten", icon: CalendarDays, text: "Fyra möten om året." },
+  { href: "#cuper", label: "Cuper", icon: Trophy, text: "Klubbens cuper, från anmälan till resa." },
+  { href: "#usm", label: "USM", icon: ShieldCheck, text: "Så tar ni laget till Ungdoms-SM." },
+];
+
+// "Bli ledare" and "Ledarträffar" pitch the club to new leaders; the rest is under "Hur vi jobbar"
+const NAV: NavEntry[] = [
   { href: "#bli-ledare", label: "Bli ledare" },
-  { href: "#utbildning", label: "Utbildning" },
-  { href: "#verktyg", label: "Verktyg" },
-  { href: "#ledarmoten", label: "Ledarmöten" },
-  { href: "#cuper", label: "Cuper" },
-  { href: "#usm", label: "USM" },
   { href: "#ledartraffar", label: "Ledarträffar" },
+  { label: "Hur vi jobbar", items: HOW_WE_WORK.map(({ href, label }) => ({ href, label })) },
   { href: LINKS.leaders, label: "Ledarsidan" },
 ];
 
@@ -356,6 +363,88 @@ const Ledare = () => {
                 </a>
               </div>
             </Reveal>
+          </div>
+        </section>
+
+        <section id="ledartraffar" className="scroll-mt-16 bg-cream py-20 text-ink md:py-28">
+          <div className="container-page">
+            <Reveal>
+              <p className="eyebrow">Ledarträffar</p>
+              <h2 className="section-title max-w-3xl">Lär av varandra, och ha kul ihop.</h2>
+              <p className="mt-6 max-w-3xl text-lg text-ink/75">
+                Mellan ledarmötena ses vi mer avslappnat i hallen, den som vill delar med sig av det den kan, och ibland avslutar vi veckan tillsammans.
+              </p>
+            </Reveal>
+            <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {MEETUPS.map(({ icon: Icon, eyebrow, title, text, cta }, i) => (
+                <Reveal key={title} delay={i * 0.05}>
+                  <div className="flex h-full flex-col rounded-3xl bg-white p-7 md:p-8">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-wine-600 text-white">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-wine-500">{eyebrow}</p>
+                    <h3 className="mt-1 font-display text-3xl font-extrabold">{title}</h3>
+                    <p className="mt-3 text-ink/70">{text}</p>
+                    {cta && (
+                      <a
+                        href={cta.href}
+                        target="_blank"
+                        rel="noopener"
+                        className="group mt-auto inline-flex items-center gap-2 self-start pt-6 font-semibold text-wine-600 hover:underline"
+                      >
+                        {cta.label}{" "}
+                        <ArrowUpRight className="h-5 w-5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </a>
+                    )}
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <p className="mt-8 text-ink/70">
+              Mer information om träffarna finns på{" "}
+              <a
+                href={LINKS.leaders}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-1 font-semibold text-wine-600 underline underline-offset-4 hover:text-wine-700"
+              >
+                ledarsidan på Svenskalag <ArrowUpRight className="h-4 w-4" />
+              </a>{" "}
+              (kräver inloggning).
+            </p>
+          </div>
+        </section>
+
+        <section id="hur-vi-jobbar" className="scroll-mt-16 bg-ink py-20 text-white md:py-24">
+          <div className="container-page">
+            <Reveal>
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-ball">Hur vi jobbar</p>
+              <h2 className="mt-3 max-w-3xl font-display text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
+                Vill du veta mer? Så jobbar vi.
+              </h2>
+              <p className="mt-6 max-w-3xl text-lg text-white/70">
+                Här är det praktiska för dig som är ledare: utbildningen, verktygen, mötena under året och hur cuperna och USM
+                går till.
+              </p>
+            </Reveal>
+            <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {HOW_WE_WORK.map(({ href, label, icon: Icon, text }, i) => (
+                <Reveal key={href} delay={i * 0.04} className="flex">
+                  <li className="flex w-full">
+                    <a
+                      href={href}
+                      className="group flex w-full flex-col rounded-2xl bg-white/5 p-5 ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:bg-white/10"
+                    >
+                      <Icon className="h-6 w-6 text-ball" />
+                      <span className="mt-4 flex items-center justify-between gap-2 font-display text-lg font-extrabold">
+                        {label} <ArrowDown className="h-4 w-4 shrink-0 text-ball transition group-hover:translate-y-0.5" />
+                      </span>
+                      <span className="mt-1 text-sm text-white/65">{text}</span>
+                    </a>
+                  </li>
+                </Reveal>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -686,55 +775,6 @@ const Ledare = () => {
                 </a>
               </div>
             </Reveal>
-          </div>
-        </section>
-
-        <section id="ledartraffar" className="scroll-mt-16 bg-cream py-20 text-ink md:py-28">
-          <div className="container-page">
-            <Reveal>
-              <p className="eyebrow">Ledarträffar</p>
-              <h2 className="section-title max-w-3xl">Lär av varandra, och ha kul ihop.</h2>
-              <p className="mt-6 max-w-3xl text-lg text-ink/75">
-                Mellan ledarmötena ses vi mer avslappnat i hallen, den som vill delar med sig av det den kan, och ibland avslutar vi veckan tillsammans.
-              </p>
-            </Reveal>
-            <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {MEETUPS.map(({ icon: Icon, eyebrow, title, text, cta }, i) => (
-                <Reveal key={title} delay={i * 0.05}>
-                  <div className="flex h-full flex-col rounded-3xl bg-cream p-7 md:p-8">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-wine-600 text-white">
-                      <Icon className="h-6 w-6" />
-                    </span>
-                    <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-wine-500">{eyebrow}</p>
-                    <h3 className="mt-1 font-display text-3xl font-extrabold">{title}</h3>
-                    <p className="mt-3 text-ink/70">{text}</p>
-                    {cta && (
-                      <a
-                        href={cta.href}
-                        target="_blank"
-                        rel="noopener"
-                        className="group mt-auto inline-flex items-center gap-2 self-start pt-6 font-semibold text-wine-600 hover:underline"
-                      >
-                        {cta.label}{" "}
-                        <ArrowUpRight className="h-5 w-5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      </a>
-                    )}
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-            <p className="mt-8 text-ink/70">
-              Mer information om träffarna finns på{" "}
-              <a
-                href={LINKS.leaders}
-                target="_blank"
-                rel="noopener"
-                className="inline-flex items-center gap-1 font-semibold text-wine-600 underline underline-offset-4 hover:text-wine-700"
-              >
-                ledarsidan på Svenskalag <ArrowUpRight className="h-4 w-4" />
-              </a>{" "}
-              (kräver inloggning).
-            </p>
           </div>
         </section>
 

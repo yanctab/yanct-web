@@ -1,8 +1,15 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import HomeLink from "./HomeLink";
 
 export type NavItem = { href: string; label: string };
+/** Several items under one label: a dropdown on desktop, a headed group in the mobile panel. */
+export type NavGroup = { label: string; items: NavItem[] };
+export type NavEntry = NavItem | NavGroup;
+
+const isGroup = (entry: NavEntry): entry is NavGroup => "items" in entry;
+
+const MOBILE_LINK = "flex items-center gap-1.5 rounded-lg px-2 py-3 transition hover:bg-white/10 hover:text-white";
 
 const external = (href: string) => href.startsWith("http");
 
@@ -18,12 +25,70 @@ const Link = ({ item, className, onPick }: { item: NavItem; className: string; o
   </a>
 );
 
+/** Desktop dropdown for a NavGroup. Opens on click; closes on a pick, Escape, a click outside or tabbing out. */
+const GroupMenu = ({ group }: { group: NavGroup }) => {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLLIElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const id = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: PointerEvent) => !root.current?.contains(e.target as Node) && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    const onFocus = (e: FocusEvent) => !root.current?.contains(e.target as Node) && setOpen(false);
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("focusin", onFocus);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("focusin", onFocus);
+    };
+  }, [open]);
+
+  return (
+    <li ref={root} className="relative">
+      <button
+        ref={button}
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls={id}
+        className={`flex items-center gap-1 transition hover:text-white ${open ? "text-white" : ""}`}
+      >
+        {group.label} <ChevronDown className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && (
+        <ul
+          id={id}
+          className="absolute left-1/2 top-full mt-4 w-52 -translate-x-1/2 overflow-hidden rounded-2xl bg-wine-900/95 p-2 shadow-xl ring-1 ring-white/10 backdrop-blur"
+        >
+          {group.items.map((item) => (
+            <li key={item.href}>
+              <Link
+                item={item}
+                onPick={() => setOpen(false)}
+                className="flex items-center gap-1 rounded-xl px-4 py-2.5 text-white/85 transition hover:bg-white/10 hover:text-white"
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+};
+
 /**
  * The menu for a page with a wine-red hero (/ledare, /styrelse), in the same style as the welcome page's menu:
- * transparent over the hero, solid once you scroll. `items` are the page's sections, `cta` the button on the right.
+ * transparent over the hero, solid once you scroll. `items` are the page's sections (a NavGroup puts several under one label), `cta` the button on the right.
  * On mobile the items open in a panel.
  */
-const PageNav = ({ items, cta, label }: { items: NavItem[]; cta: ReactNode; label: string }) => {
+const PageNav = ({ items, cta, label }: { items: NavEntry[]; cta: ReactNode; label: string }) => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -63,11 +128,15 @@ const PageNav = ({ items, cta, label }: { items: NavItem[]; cta: ReactNode; labe
           <HomeLink />
         </div>
         <ul className="hidden items-center gap-5 text-sm font-medium text-white/80 lg:flex">
-          {items.map((item) => (
-            <li key={item.href}>
-              <Link item={item} className="inline-flex items-center gap-1 transition hover:text-white" />
-            </li>
-          ))}
+          {items.map((entry) =>
+            isGroup(entry) ? (
+              <GroupMenu key={entry.label} group={entry} />
+            ) : (
+              <li key={entry.href}>
+                <Link item={entry} className="inline-flex items-center gap-1 transition hover:text-white" />
+              </li>
+            ),
+          )}
         </ul>
         <div className="flex items-center gap-2">
           {cta}
@@ -84,16 +153,30 @@ const PageNav = ({ items, cta, label }: { items: NavItem[]; cta: ReactNode; labe
         </div>
       </nav>
       {open && (
-        <ul id="sidmeny" className="container-page grid gap-1 border-t border-white/10 pb-4 pt-2 text-lg font-semibold lg:hidden">
-          {items.map((item) => (
-            <li key={item.href}>
-              <Link
-                item={item}
-                onPick={close}
-                className="flex items-center gap-1.5 rounded-lg px-2 py-3 transition hover:bg-white/10 hover:text-white"
-              />
-            </li>
-          ))}
+        <ul
+          id="sidmeny"
+          className="container-page grid max-h-[calc(100dvh-4rem)] gap-1 overflow-y-auto border-t border-white/10 pb-4 pt-2 text-lg font-semibold lg:hidden"
+        >
+          {items.map((entry) =>
+            isGroup(entry) ? (
+              <li key={entry.label}>
+                <p className="mt-2 border-t border-white/10 px-2 pb-1 pt-4 text-xs font-semibold uppercase tracking-widest text-white/50">
+                  {entry.label}
+                </p>
+                <ul className="grid gap-1">
+                  {entry.items.map((item) => (
+                    <li key={item.href}>
+                      <Link item={item} onPick={close} className={MOBILE_LINK} />
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li key={entry.href}>
+                <Link item={entry} onPick={close} className={MOBILE_LINK} />
+              </li>
+            ),
+          )}
         </ul>
       )}
     </header>
