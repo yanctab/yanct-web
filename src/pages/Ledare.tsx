@@ -137,7 +137,7 @@ const EDUCATION = [
 ];
 
 // The club's cups: decided at the August leaders' meeting, where each team also hears what it has in its lagkassa.
-// Mikael enters the teams on Svenskalag and the club arranges the travel; other cups the teams handle themselves.
+// Kansliet (mail to mikael@) enters the teams on Svenskalag and the club arranges the travel; other cups the teams handle themselves.
 const CUP_MAIL = "mikael@bk50.se";
 const CUP_STEPS = [
   {
@@ -147,13 +147,13 @@ const CUP_STEPS = [
   },
   {
     icon: ClipboardCheck,
-    title: "Mikael anmäler lagen",
-    text: "Mikael lägger in anmälan till cuperna i Svenskalag, och klubben ordnar resan, med buss och det som behövs.",
+    title: "Kansliet anmäler lagen",
+    text: "Kansliet lägger in anmälan till cuperna i Svenskalag, och klubben ordnar resan, med buss och det som behövs.",
   },
   {
     icon: Bell,
     title: "Kallelser och information",
-    text: "Mikael skickar ut kallelser till alla lag och ett mejl med information, datum och länkar till kallelserna. Spelarna svarar på kallelsen i Svenskalag. En anmälan är bindande.",
+    text: "Kansliet skickar ut kallelser till alla lag och ett mejl med information, datum och länkar till kallelserna. Spelarna svarar på kallelsen i Svenskalag. En anmälan är bindande.",
   },
   {
     icon: Wallet,
@@ -180,13 +180,13 @@ const USM_STEPS = [
     cta: { label: "Guide för vårdnadshavare", href: PARENTS_GUIDE },
   },
   {
-    title: "Mejla Mikael när ni vet var ni ska spela",
-    text: "Var omgångarna spelas varierar. Mejla Mikael hur många spelare, ledare och föräldrar ni blir, om ni vill åka hyrbil, tåg eller buss och om några föräldrar kör egen bil. Då bokar han resan och boendet, i första hand på Scandic. Eftersom man inte alltid vet i vilken hall matcherna spelas bokar vi centralt, om du inte skriver något annat i mejlet.",
+    title: "Mejla kansliet när ni vet var ni ska spela",
+    text: "Var omgångarna spelas varierar. Mejla kansliet hur många spelare, ledare och föräldrar ni blir, om ni vill åka hyrbil, tåg eller buss och om några föräldrar kör egen bil. Då bokar kansliet resan och boendet, i första hand på Scandic. Eftersom man inte alltid vet i vilken hall matcherna spelas bokar vi centralt, om du inte skriver något annat i mejlet.",
     cta: { label: USM_MAIL, href: `mailto:${USM_MAIL}?subject=${encodeURIComponent("USM: resa och boende")}` },
   },
   {
-    title: "Skicka extra kostnader till Mikael efteråt",
-    text: "När omgången är slut skickar ni extra kostnader, som parkering och körda mil med egen bil, till Mikael. Han skickar in utgifterna till kostnadsutjämningen mellan alla lag som deltog, så den totala kostnaden blir klar först efteråt. Maten står var och en för själv. Får laget pengar tillbaka kan de betalas tillbaka.",
+    title: "Skicka extra kostnader till kansliet efteråt",
+    text: "När omgången är slut skickar ni extra kostnader, som parkering och körda mil med egen bil, till kansliet. Kansliet skickar in utgifterna till kostnadsutjämningen mellan alla lag som deltog, så den totala kostnaden blir klar först efteråt. Maten står var och en för själv. Får laget pengar tillbaka kan de betalas tillbaka.",
     cta: { label: USM_MAIL, href: `mailto:${USM_MAIL}?subject=${encodeURIComponent("USM: extra kostnader")}` },
   },
 ];
@@ -673,7 +673,7 @@ const Ledare = () => {
             </div>
 
             <p className="mt-8 max-w-3xl text-sm text-ink/60">
-              Frågor om klubbens cuper? Mejla Mikael på{" "}
+              Frågor om klubbens cuper? Mejla kansliet på{" "}
               <a
                 href={`mailto:${CUP_MAIL}?subject=${encodeURIComponent("Cuper")}`}
                 className="font-semibold text-wine-600 underline underline-offset-4 hover:text-wine-700"
@@ -754,7 +754,7 @@ const Ledare = () => {
               <div className="rounded-3xl bg-white p-7 text-ink md:p-10">
                 <h3 className="font-display text-2xl font-extrabold md:text-3xl">Vill du ha hjälp med bokningen?</h3>
                 <p className="mt-3 max-w-3xl text-ink/70">
-                  Klubben bokar hyrbil, tåg eller buss och boende åt laget. Mejla Mikael och berätta hur många ni blir och hur ni vill resa.
+                  Klubben bokar hyrbil, tåg eller buss och boende åt laget. Mejla kansliet och berätta hur många ni blir och hur ni vill resa.
                 </p>
                 <div className="mt-6 grid gap-4 md:grid-cols-2">
                   {USM_BOOKING.map(({ icon: Icon, title, text }) => (
@@ -771,7 +771,7 @@ const Ledare = () => {
                   href={`mailto:${USM_MAIL}?subject=${encodeURIComponent("USM: hjälp med bokning")}`}
                   className="btn-primary mt-6"
                 >
-                  <Mail className="h-5 w-5" /> Mejla Mikael
+                  <Mail className="h-5 w-5" /> Mejla kansliet
                 </a>
               </div>
             </Reveal>
