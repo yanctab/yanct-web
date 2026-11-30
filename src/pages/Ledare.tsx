@@ -150,8 +150,8 @@ const CUP_STEPS = [
   },
   {
     icon: Wallet,
-    title: "Inbetalning när cupen närmar sig",
-    text: "När cupen närmar sig skickar ni ut en inbetalning för cupen till föräldrarna. För varje spelare som har betalat gör ni en markering i Svenskalag, så ni ser vem som är klar.",
+    title: "Kansliet sköter betalningen",
+    text: "Betalningen för cupen sköter kansliet, och hur det går till bestämmer kansliet. Ni behöver inte samla in några pengar själva.",
   },
 ];
 
