@@ -1,10 +1,9 @@
 import { ArrowRight, Flag, UsersRound } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import { KANSLI, kansliMail } from "@/links";
 
-/** The contact for players who want to help out as assistant leaders or referees: kansliet, at Mikael's address. */
-const CONTACT = "mikael@bk50.se";
-
-const mail = (subject: string) => `mailto:${CONTACT}?subject=${encodeURIComponent(subject)}`;
+/** The contact for players who want to help out as assistant leaders or referees is kansliet. */
+const mail = kansliMail;
 
 // Ways a player can get involved in the club besides playing
 const ROLES = [
@@ -56,7 +55,7 @@ const Engage = () => (
       <Reveal className="mt-8 text-lg text-white/75">
         Vill du veta mer? Mejla kansliet på{" "}
         <a href={mail("Engagera mig i BK50")} className="font-semibold text-ball underline underline-offset-4">
-          {CONTACT}
+          {KANSLI.shown}
         </a>
         .
       </Reveal>

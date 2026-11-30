@@ -20,7 +20,7 @@ import {
   UsersRound,
   Wallet,
 } from "lucide-react";
-import { COMMUNITY_MAIL, LINKS, doc } from "@/links";
+import { COMMUNITY_MAIL, KANSLI, LINKS, doc, kansliMail } from "@/links";
 import Reveal from "@/components/Reveal";
 import PageNav, { type NavEntry } from "@/components/PageNav";
 import YearTimeline, { type Meeting, type MeetingKind } from "@/components/YearTimeline";
@@ -137,8 +137,7 @@ const EDUCATION = [
 ];
 
 // The club's cups: decided at the August leaders' meeting, where each team also hears what it has in its lagkassa.
-// Kansliet (mail to mikael@) enters the teams on Svenskalag and the club arranges the travel; other cups the teams handle themselves.
-const CUP_MAIL = "mikael@bk50.se";
+// Kansliet enters the teams on Svenskalag and the club arranges the travel; other cups the teams handle themselves.
 const CUP_STEPS = [
   {
     icon: UsersRound,
@@ -163,7 +162,6 @@ const CUP_STEPS = [
 ];
 
 // USM (Ungdoms-SM), which teams can enter from 14. The parents' guide has a paragraph on what it costs.
-const USM_MAIL = "mikael@bk50.se";
 const PARENTS_GUIDE = doc("03a8dba7-f2ca-4225-a90f-f29d6a9a48e6/bk50-en-guide-for-vardnadshavare.pdf");
 const USM_STEPS = [
   {
@@ -182,12 +180,12 @@ const USM_STEPS = [
   {
     title: "Mejla kansliet när ni vet var ni ska spela",
     text: "Var omgångarna spelas varierar. Mejla kansliet hur många spelare, ledare och föräldrar ni blir, om ni vill åka hyrbil, tåg eller buss och om några föräldrar kör egen bil. Då bokar kansliet resan och boendet, i första hand på Scandic. Eftersom man inte alltid vet i vilken hall matcherna spelas bokar vi centralt, om du inte skriver något annat i mejlet.",
-    cta: { label: USM_MAIL, href: `mailto:${USM_MAIL}?subject=${encodeURIComponent("USM: resa och boende")}` },
+    cta: { label: KANSLI.shown, href: kansliMail("USM: resa och boende") },
   },
   {
     title: "Skicka extra kostnader till kansliet efteråt",
     text: "När omgången är slut skickar ni extra kostnader, som parkering och körda mil med egen bil, till kansliet. Kansliet skickar in utgifterna till kostnadsutjämningen mellan alla lag som deltog, så den totala kostnaden blir klar först efteråt. Maten står var och en för själv. Får laget pengar tillbaka kan de betalas tillbaka.",
-    cta: { label: USM_MAIL, href: `mailto:${USM_MAIL}?subject=${encodeURIComponent("USM: extra kostnader")}` },
+    cta: { label: KANSLI.shown, href: kansliMail("USM: extra kostnader") },
   },
 ];
 
@@ -675,10 +673,10 @@ const Ledare = () => {
             <p className="mt-8 max-w-3xl text-sm text-ink/60">
               Frågor om klubbens cuper? Mejla kansliet på{" "}
               <a
-                href={`mailto:${CUP_MAIL}?subject=${encodeURIComponent("Cuper")}`}
+                href={kansliMail("Cuper")}
                 className="font-semibold text-wine-600 underline underline-offset-4 hover:text-wine-700"
               >
-                {CUP_MAIL}
+                {KANSLI.shown}
               </a>
               .
             </p>
@@ -768,7 +766,7 @@ const Ledare = () => {
                   ))}
                 </div>
                 <a
-                  href={`mailto:${USM_MAIL}?subject=${encodeURIComponent("USM: hjälp med bokning")}`}
+                  href={kansliMail("USM: hjälp med bokning")}
                   className="btn-primary mt-6"
                 >
                   <Mail className="h-5 w-5" /> Mejla kansliet

@@ -57,4 +57,13 @@ export const boardMail = (subject: string, body = "") =>
  * Asking the secretary to join the club's WhatsApp community. The invite link is never published on the site; the
  * mail goes to the board's address, which the secretary reads, rather than to anyone's personal address.
  */
+/**
+ * Kansliet. The site shows kansliet@bk50.se, but that address doesn't exist yet, so links mail Mikael. When
+ * kansliet@ forwards to Mikael, set `to` to `shown`.
+ */
+export const KANSLI = { shown: "kansliet@bk50.se", to: "mikael@bk50.se" };
+
+/** A mail to kansliet with a subject, e.g. kansliMail("Cuper"). */
+export const kansliMail = (subject: string) => `mailto:${KANSLI.to}?subject=${encodeURIComponent(subject)}`;
+
 export const COMMUNITY_MAIL = boardMail("Fråga: Jag vill gå med i BK50-communityn");
