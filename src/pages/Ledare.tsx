@@ -7,6 +7,7 @@ import {
   Bell,
   Car,
   CalendarDays,
+  ClipboardCheck,
   Coffee,
   Globe,
   GraduationCap,
@@ -17,6 +18,7 @@ import {
   PartyPopper,
   ShieldCheck,
   UsersRound,
+  Wallet,
 } from "lucide-react";
 import { COMMUNITY_MAIL, LINKS, doc } from "@/links";
 import Reveal from "@/components/Reveal";
@@ -25,7 +27,7 @@ import YearTimeline, { type Meeting, type MeetingKind } from "@/components/YearT
 
 /**
  * The leaders' page at /ledare: links to what leaders use (the leaders' group on Svenskalag, education, values),
- * the education each level needs, the leaders' meetings over the year and how to take a team to USM.
+ * the education each level needs, the leaders' meetings over the year, the club's cups and how to take a team to USM.
  */
 const BECOME_LEADER = `mailto:${LINKS.email}?subject=${encodeURIComponent("Jag vill bli ledare i BK50")}`;
 
@@ -34,6 +36,7 @@ const NAV = [
   { href: "#utbildning", label: "Utbildning" },
   { href: "#verktyg", label: "Verktyg" },
   { href: "#ledarmoten", label: "Ledarmöten" },
+  { href: "#cuper", label: "Cuper" },
   { href: "#usm", label: "USM" },
   { href: "#ledartraffar", label: "Ledarträffar" },
   { href: LINKS.leaders, label: "Ledarsidan" },
@@ -126,6 +129,32 @@ const EDUCATION = [
   },
 ];
 
+// The club's cups: decided at the August leaders' meeting, where each team also hears what it has in its lagkassa.
+// Mikael enters the teams on Svenskalag and the club arranges the travel; other cups the teams handle themselves.
+const CUP_MAIL = "mikael@bk50.se";
+const CUP_STEPS = [
+  {
+    icon: UsersRound,
+    title: "Vi bestämmer cuperna på ledarmötet",
+    text: "På ledarmötet i augusti kommer vi överens om vilka cuper klubben åker på under året. Där får varje lag också veta hur mycket det finns i lagkassan, och ni bestämmer hur ni vill använda den: till cuper, till USM eller både och.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Mikael anmäler lagen",
+    text: "Mikael lägger in anmälan till cuperna i Svenskalag, och klubben ordnar resan, med buss och det som behövs.",
+  },
+  {
+    icon: Bell,
+    title: "Kallelser och information",
+    text: "Mikael skickar ut kallelser till alla lag och ett mejl med information, datum och länkar till kallelserna. Spelarna svarar på kallelsen i Svenskalag. En anmälan är bindande.",
+  },
+  {
+    icon: Wallet,
+    title: "Inbetalning när cupen närmar sig",
+    text: "När cupen närmar sig skickar ni ut en inbetalning för cupen till föräldrarna. För varje spelare som har betalat gör ni en markering i Svenskalag, så ni ser vem som är klar.",
+  },
+];
+
 // USM (Ungdoms-SM), which teams can enter from 14. The parents' guide has a paragraph on what it costs.
 const USM_MAIL = "mikael@bk50.se";
 const PARENTS_GUIDE = doc("03a8dba7-f2ca-4225-a90f-f29d6a9a48e6/bk50-en-guide-for-vardnadshavare.pdf");
@@ -208,7 +237,7 @@ const MEETINGS: Meeting[] = [
     when: "Augusti",
     kind: "physical",
     title: "Ledarmöte inför hösten",
-    text: "Vi bestämmer vilka cuper klubben ska åka på, tar upp vilka lag som vill spela USM och stämmer av inför höstterminen.",
+    text: "Vi bestämmer vilka cuper klubben ska åka på, varje lag får veta vad som finns i lagkassan, vi tar upp vilka lag som vill spela USM och stämmer av inför höstterminen.",
   },
   {
     col: 10,
@@ -493,6 +522,74 @@ const Ledare = () => {
                 className="font-semibold text-wine-600 underline underline-offset-4 hover:text-wine-700"
               >
                 Hör av dig till styrelsen
+              </a>
+              .
+            </p>
+          </div>
+        </section>
+
+        <section id="cuper" className="scroll-mt-16 bg-white py-20 text-ink md:py-28">
+          <div className="container-page">
+            <Reveal>
+              <p className="eyebrow">Cuper</p>
+              <h2 className="section-title max-w-3xl">Vi bestämmer cuperna tillsammans.</h2>
+              <p className="mt-6 max-w-3xl text-lg text-ink/75">
+                Varje år bestämmer vi på ledarmötet i augusti vilka cuper klubben ska åka på. Klubben ordnar de cuperna åt lagen,
+                från anmälan till resan.
+              </p>
+            </Reveal>
+
+            <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {CUP_STEPS.map(({ icon: Icon, title, text }, i) => (
+                <Reveal key={title} delay={i * 0.05} className="flex">
+                  <li className="flex w-full flex-col rounded-3xl bg-cream p-7">
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-wine-600 font-display text-lg font-extrabold text-white">
+                        {i + 1}
+                      </span>
+                      <Icon className="h-6 w-6 text-wine-600" />
+                    </div>
+                    <h3 className="mt-5 font-display text-xl font-extrabold">{title}</h3>
+                    <p className="mt-2 text-ink/70">{text}</p>
+                  </li>
+                </Reveal>
+              ))}
+            </ol>
+
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              <Reveal className="flex">
+                <div className="flex w-full items-start gap-4 rounded-3xl bg-ball p-7 md:p-8">
+                  <ShieldCheck className="mt-1 h-6 w-6 shrink-0" />
+                  <div>
+                    <p className="font-display text-xl font-extrabold">En anmälan är bindande</p>
+                    <p className="mt-2 text-ink/80">
+                      När laget är anmält till en cup gäller anmälan. Se till att föräldrar och spelare vet det innan de svarar på
+                      kallelsen.
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+              <Reveal delay={0.05} className="flex">
+                <div className="flex w-full items-start gap-4 rounded-3xl bg-ink p-7 text-white md:p-8">
+                  <Trophy className="mt-1 h-6 w-6 shrink-0 text-ball" />
+                  <div>
+                    <p className="font-display text-xl font-extrabold">Vill ni åka på fler cuper?</p>
+                    <p className="mt-2 text-white/75">
+                      Det går bra, men cuper utöver dem vi har bestämt på ledarmötet sköter laget själv: anmälan, resa, boende och
+                      betalning.
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+
+            <p className="mt-8 max-w-3xl text-sm text-ink/60">
+              Frågor om klubbens cuper? Mejla Mikael på{" "}
+              <a
+                href={`mailto:${CUP_MAIL}?subject=${encodeURIComponent("Cuper")}`}
+                className="font-semibold text-wine-600 underline underline-offset-4 hover:text-wine-700"
+              >
+                {CUP_MAIL}
               </a>
               .
             </p>
